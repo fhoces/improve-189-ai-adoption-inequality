@@ -1,0 +1,9 @@
+Inputs of this improvement (10 December 2026)
+
+- Moll, Rachel and Restrepo (2022), "Uneven Growth: Automation's Impact on Income and Wealth Inequality", Econometrica:
+  their public replication package, 19417_Data_and_Programs.zip, and online appendix, from the Econometric Society's
+  page of the article (supplementary materials). Used to check our translation of their household model on their US
+  calibration. Not copied here: download it from the Econometric Society.
+- The October 2026 version of "AI Adoption and Inequality" (Emma Rockall's research page, www.emmarockall.com/research):
+  the parameter values of its Table 1 (capital shares 0.362, 0.417, 0.472 and the return targets). Not copied here.
+- For the main output (not run here): the Wealth and Assets Survey, UK Data Service, End User Licence.

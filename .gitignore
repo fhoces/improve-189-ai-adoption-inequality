@@ -1,0 +1,7 @@
+improved/inputs/mrr/
+improved/inputs/*.pdf
+improved/inputs/*.txt
+!improved/inputs/SOURCES.txt
+improved/test/*.csv
+*.zip
+__pycache__/

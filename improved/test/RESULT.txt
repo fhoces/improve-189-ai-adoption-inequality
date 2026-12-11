@@ -1,0 +1,20 @@
+MADE UP, FOR EXECUTION ONLY: results as passed or failed, no numbers
+passed	was_prep gives 100 percentile rows
+passed	sample rules drop out-of-range ages and the 2014 wave
+passed	planted pattern returns: AI exposure higher at the top decile than the bottom
+passed	planted pattern returns: routine exposure higher at the bottom decile
+passed	shift-share hits the 2014 capital share (eta-weighted)
+passed	AI shift-share hits the 2048 capital share (eta fixed)
+passed	chain runs end to end (default switches)
+passed	capital share change is 5.5 p.p. in the AI scenario
+passed	wage Gini falls under AI when exposure is planted at the top
+passed	wage Gini rises under automation when routine exposure is planted at the bottom
+passed	wealth Gini rises under AI (tails of the wealth distribution widen)
+passed	wealth Gini rises under automation
+passed	wealth Gini does not depend on the human-wealth denominator (r_B - g or r_B)
+passed	results do not depend on the output scale Y
+passed	chain runs with switch --version wp
+passed	chain runs with switch --ai_rule wage
+passed	chain runs with switch --wealth effective
+passed	chain runs with switch --lam 0.4
+passed	occupation mapping averages over US codes, then over ISCO codes

@@ -1,0 +1,44 @@
+Checks of row 189's tier 1 build, 2026-12-10. Real numbers only: none of these uses survey data or made-up files.
+The main output (Table 2, AI baseline: wage Gini -1.73 p.p., wealth Gini +7.18 p.p.) is NOT checked: it needs the
+Wealth and Assets Survey (tier 2).
+
+1. Translation of the household model of Moll, Rachel and Restrepo (2022) on their own US calibration
+   (code/check_mrr_us.py; reference: Octave re-run of census row 568, work/verify/run.log lines 8008 to 8011;
+   MRR print 0.54 and 0.65).
+   Output: rho 0.010300 alpha0 0.3450 alphaf 0.4288
+invzetaP_ss0 0.5425 invzetaP_ssf 0.6543 kappa_ss0 1.3213 kappa_ssf 1.4973
+   Pairs (ours, Octave): 1/zeta 1980 0.5425 vs 0.5425; 1/zeta new 0.6543 vs 0.6543; kappa 1980 1.3213 vs 1.3213;
+   kappa new 1.4973 vs 1.4973. Verdict: match to 4 decimals.
+
+2. UK aggregate steady states with the parameters printed in Table 1 of the October 2026 version
+   (code/check_uk_aggregates.py; lambda 1/2 from MRR, unprinted).
+1980 alpha 0.362 rK_target 0.0707 rho_calibrated 0.0175 rK 0.0707 kappa 1.3588 invzetaP 0.4576
+2014 alpha 0.417 rK_target 0.0890 rho_calibrated 0.0298 rK 0.0890 kappa 1.5978 invzetaP 0.5777
+2048 alpha 0.472 rK_target 0.1073 rho_calibrated 0.0426 rK 0.1073 kappa 1.7499 invzetaP 0.6732
+AI scenario at rho(2014): rK_2048 0.0929 kappa_2048 1.7117 invzetaP_2048 0.6467
+   Pairs (ours, printed): rho 1980 1.75% vs 1.8%; rho 2014 2.98% vs 3.0%; kappa 1980 1.359 vs 1.35;
+   1/zeta 1980 0.458 vs 0.46. Verdict: rho and 1/zeta round to the printed digits; kappa 0.7 percent above 1.35
+   (it would round to 1.36). The printed rho is the grid value at the printed rK target (rK = alpha/3 - 0.05).
+   rK targets by arithmetic: 0.362/3 - 0.05 = 0.0707 (printed 7.1%), 0.417/3 - 0.05 = 0.0890 (printed 8.9%).
+   The working paper's "target r=6.5%" equals 0.345/3 - 0.05, MRR's US 1980 capital share: its Table 1 looks
+   carried over from MRR (recorded, not resolved).
+   Capital share change: 0.472 - 0.417 = 0.055, Table 2's 5.5 p.p.; also 0.417 - 0.362 = 0.055.
+
+3. Gini of the discretized Pareto distribution against the closed form zeta/(2 - zeta) (code/gini.py):
+Pareto tail 0.46: cells 0.29870 closed form 0.29870
+Pareto tail 0.65: cells 0.48147 closed form 0.48148
+   Verdict: match to 5 decimals.
+
+4. Shift-share identity (code/shift_share.py): the eta-weighted capital share equals the target exactly in 2014
+   and 2048 (test/RESULT.txt; an algebraic identity, no data number involved).
+
+5. Shift-share, sector weights, psi_z, A and the sector block against MRR's own intermediate files (US data,
+   model_calibration/output: OMEGA_2000.dta, WAGEDIST_1980.dta, WAGEDIST_2014.dta, and the shipped result
+   data_calibration_matlab_pi30.csv; code/check_shift_share_us.py).
+alpha_final: max abs diff 6.42e-08 (ours mean 0.449573, MRR 0.449573)
+eta_base: max abs diff 1.17e-09
+Y backed out of MRR psi_z: 39.265386 (spread across percentiles 7.58e-06)
+psi_z: max relative diff 1.43e-07; A ours 0.136562 MRR A_target 0.136562
+sector block at the 1980 steady state: K/Y 2.9999 (target 3), y_hour 39.264487 vs Y 39.265386
+   Pairs (ours, MRR): alpha_final mean 0.449573 vs 0.449573 (max gap 6e-8, the CSV's rounding); eta equal to
+   1e-9; psi_z equal to 1.4e-7 relative; A 0.136562 vs 0.136562; K/Y 2.9999 vs 3 (rho grid). Verdict: match.
